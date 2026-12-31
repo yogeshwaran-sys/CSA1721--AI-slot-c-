@@ -1,0 +1,24 @@
+graph = {
+    'A': [('B', 1), ('C', 4)],
+    'B': [('D', 2)],
+    'C': [('D', 1)],
+    'D': []
+}
+
+h = {'A': 3, 'B': 2, 'C': 1, 'D': 0}
+
+open_list = [(3, 'A')]
+visited = set()
+
+while open_list:
+    open_list.sort()
+    f, node = open_list.pop(0)
+
+    if node == 'D':
+        print("Goal reached:", node)
+        break
+
+    if node not in visited:
+        visited.add(node)
+        for next_node, cost in graph[node]:
+            open_list.append((cost + h[next_node], next_node))
